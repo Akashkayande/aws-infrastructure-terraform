@@ -1,0 +1,7 @@
+variable "ecr_repository_name" {
+  type        = string
+  description = "ECR repository name"
+}
+variable "tags" {
+  type = map(string)
+}
