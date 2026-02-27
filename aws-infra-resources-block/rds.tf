@@ -8,15 +8,8 @@ resource "aws_db_instance" "db" {
   engine                  = var.db_engine 
   instance_class          = var.db_instance_class
   allocated_storage       = var.db_allocated_storage
-
-  username = jsondecode(
-    aws_secretsmanager_secret_version.db_secret_value.secret_string
-  )["username"]
-
-  password = jsondecode(
-    aws_secretsmanager_secret_version.db_secret_value.secret_string
-  )["password"]
-
+  username                = local.db_credentials.username
+  password                = local.db_credentials.password
   db_subnet_group_name    = aws_db_subnet_group.db.name
   vpc_security_group_ids  = [aws_security_group.rds_sg.id]
   multi_az                = true

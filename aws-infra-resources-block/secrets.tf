@@ -1,17 +1,15 @@
-resource "aws_secretsmanager_secret" "db_secret" {
-  name        = "${local.name_prefix}-db-secret"
-  description = "Database credentials for production RDS"
+// we allready add rds database credentials in a aws secret manager , now we retrive the credentials from aws secret manager using data source block 
 
-  recovery_window_in_days = 7
-
-  tags = local.common_tags
+data "aws_secretsmanager_secret" "db_secret" {
+  name = "prod/db/credentials"
 }
 
-resource "aws_secretsmanager_secret_version" "db_secret_value" {
-  secret_id = aws_secretsmanager_secret.db_secret.id
+data "aws_secretsmanager_secret_version" "db_secret_version" {
+  secret_id = data.aws_secretsmanager_secret.db_secret.id
+}
 
-  secret_string = jsonencode({
-    username = var.username
-    password = var.password
-  })
+locals {
+  db_credentials = jsondecode(
+    data.aws_secretsmanager_secret_version.db_secret_version.secret_string
+  )
 }

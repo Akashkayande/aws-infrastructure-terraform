@@ -87,16 +87,7 @@ variable "s3_bucket_name" {
   type        = string
   description = "S3 bucket for application assets"
 }
-variable "username" {
-  type        = string
-  description = "rds username"
-  sensitive = true
-}
-variable "password" {
-  type        = string
-  description = "rds password"
-  sensitive = true
-}
+
 
 variable "ecr_repository_name" {
   type        = string
