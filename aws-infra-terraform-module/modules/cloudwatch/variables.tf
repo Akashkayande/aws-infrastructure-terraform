@@ -23,11 +23,6 @@ variable "email" {
   description = "Email address used for SNS notifications when CloudWatch alarms are triggered."
 }
 
-variable "ec2_role_name" {
-  type        = string
-  description = "IAM role name attached to EC2 instances, used to grant permissions for sending logs and metrics to CloudWatch."
-}
-
 variable "eks_node_role_name" {
   type        = string
   description = "IAM role name attached to EKS worker nodes, used to grant permissions for CloudWatch logs and Container Insights."

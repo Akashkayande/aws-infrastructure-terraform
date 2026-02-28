@@ -69,23 +69,25 @@ resource "aws_cloudwatch_dashboard" "main" {
     ]
   })
 }
-resource "aws_cloudwatch_log_group" "ec2_logs" {
-  name              = "/ec2/app-logs"
-  retention_in_days = 7
-  tags              = var.tags
+
+
+// log-groups
+
+locals {
+  log_groups = {
+    ec2_logs         = "/ec2/app-logs"
+    eks_app_logs     = "/eks/app-logs"
+    eks_cluster_logs = "/eks/cluster-logs"
+  }
 }
 
-resource "aws_cloudwatch_log_group" "eks_app_logs" {
-  name              = "/eks/app-logs"
+resource "aws_cloudwatch_log_group" "this" {
+  for_each = local.log_groups
+
+  name              = each.value
   retention_in_days = 7
-  tags              = var.tags
 }
 
-resource "aws_cloudwatch_log_group" "eks_cluster_logs" {
-  name              = "/eks/cluster-logs"
-  retention_in_days = 7
-  tags              = var.tags
-}
 resource "aws_iam_policy" "cloudwatch_policy" {
   name = "${var.name_prefix}-cloudwatch-policy"
 
@@ -105,10 +107,6 @@ resource "aws_iam_policy" "cloudwatch_policy" {
   })
 
   tags = var.tags
-}
-resource "aws_iam_role_policy_attachment" "ec2_cloudwatch_attach" {
-  role       = var.ec2_role_name
-  policy_arn = aws_iam_policy.cloudwatch_policy.arn
 }
 
 resource "aws_iam_role_policy_attachment" "eks_node_cloudwatch_attach" {

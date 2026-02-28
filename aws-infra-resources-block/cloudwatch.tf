@@ -21,11 +21,6 @@ resource "aws_iam_policy" "cloudwatch_policy" {
   })
 }
 
-# Attach to EC2 role
-resource "aws_iam_role_policy_attachment" "ec2_cloudwatch_attach" {
-  role       = aws_iam_role.ec2_role.name
-  policy_arn = aws_iam_policy.cloudwatch_policy.arn
-}
 
 # Attach to EKS node role
 resource "aws_iam_role_policy_attachment" "eks_node_cloudwatch_attach" {
